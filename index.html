@@ -6,161 +6,84 @@
     <title>Student Tracking 2026</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap');
-        :root { 
-            --primary: #1e40af; 
+        :root {
+            --primary: #1e40af;
             --primary-light: #3b82f6;
-            --secondary: #64748b; 
-            --success: #10b981; 
-            --danger: #ef4444; 
+            --secondary: #64748b;
+            --success: #10b981;
+            --danger: #ef4444;
             --warning: #f59e0b;
             --info: #0284c7;
             --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
         }
-        
+
         body { font-family: 'Kanit', sans-serif; background: var(--bg-gradient); margin: 0; padding: 15px; color: #1e293b; min-height: 100vh; }
         .container { max-width: 1350px; margin: auto; }
-        
-        .card { 
-            background: rgba(255, 255, 255, 0.95); 
-            padding: 35px; 
-            border-radius: 30px; 
-            box-shadow: 0 20px 50px rgba(0,0,0,0.08); 
-            margin-bottom: 25px; 
-            text-align: center; 
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 35px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+            text-align: center;
             border: 1px solid rgba(255,255,255,0.3);
             backdrop-filter: blur(10px);
         }
 
         .logo { width: 100px; margin-bottom: 15px; filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1)); }
         h2 { color: var(--primary); font-weight: 600; letter-spacing: -0.5px; margin-bottom: 10px; }
-        
-        input, select, textarea { 
-            width: 100%; padding: 14px 18px; margin: 10px 0; border-radius: 16px; 
-            border: 1px solid #e2e8f0; font-family: 'Kanit'; background: #fdfdfd; 
+
+        input, select, textarea {
+            width: 100%; padding: 14px 18px; margin: 10px 0; border-radius: 16px;
+            border: 1px solid #e2e8f0; font-family: 'Kanit'; background: #fdfdfd;
             box-sizing: border-box; transition: 0.3s;
         }
         input:focus, select:focus, textarea:focus { border-color: var(--primary-light); outline: none; box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1); }
 
-        button { 
-            width: 100%; padding: 16px; border-radius: 16px; border: none; 
-            background: var(--primary); color: white; cursor: pointer; 
-            font-weight: 500; font-size: 16px; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
-            margin-top: 10px; 
+        button {
+            width: 100%; padding: 16px; border-radius: 16px; border: none;
+            background: var(--primary); color: white; cursor: pointer;
+            font-weight: 500; font-size: 16px; transition: all 0.3s ease;
+            margin-top: 10px;
         }
-        button:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(30, 64, 175, 0.2); }
+        button:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(30, 64, 175, 0.2); }
+        button:disabled { opacity: 0.6; cursor: not-allowed; }
         .btn-student { background: var(--secondary); }
         .btn-success { background: var(--success); }
         .btn-danger { background: var(--danger); }
         .btn-info { background: var(--info); }
-        
+
         .forgot-link { display: inline-block; margin-top: 15px; font-size: 14px; color: var(--primary-light); cursor: pointer; text-decoration: none; opacity: 0.8; }
         .forgot-link:hover { opacity: 1; text-decoration: underline; }
 
-        .app-wrapper {
-            display: flex;
-            gap: 20px;
-            align-items: flex-start;
-        }
+        .app-wrapper { display: flex; gap: 20px; align-items: flex-start; }
 
         .sidebar-menu {
-            width: 240px;
-            flex-shrink: 0;
-            background: white;
-            border-radius: 24px;
-            padding: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-            position: sticky;
-            top: 15px;
-            box-sizing: border-box;
-            transition: transform 0.3s ease;
+            width: 240px; flex-shrink: 0; background: white; border-radius: 24px;
+            padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); position: sticky;
+            top: 15px; box-sizing: border-box; transition: transform 0.3s ease;
         }
 
-        .sidebar-brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding-bottom: 15px;
-            margin-bottom: 15px;
-            border-bottom: 1px solid #f1f5f9;
-        }
-
-        .sidebar-brand img {
-            width: 40px;
-        }
-
-        .sidebar-brand span {
-            font-weight: 600;
-            color: var(--primary);
-            font-size: 15px;
-        }
+        .sidebar-brand { display: flex; align-items: center; gap: 10px; padding-bottom: 15px; margin-bottom: 15px; border-bottom: 1px solid #f1f5f9; }
+        .sidebar-brand img { width: 40px; }
+        .sidebar-brand span { font-weight: 600; color: var(--primary); font-size: 15px; }
 
         .menu-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            width: 100%;
-            padding: 12px 15px;
-            margin: 5px 0;
-            border-radius: 14px;
-            background: transparent;
-            color: #475569;
-            font-size: 14px;
-            font-weight: 500;
-            text-align: left;
-            cursor: pointer;
-            transition: 0.2s;
+            display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 15px;
+            margin: 5px 0; border-radius: 14px; background: transparent; color: #475569;
+            font-size: 14px; font-weight: 500; text-align: left; cursor: pointer; transition: 0.2s;
             box-sizing: border-box;
         }
+        .menu-item:hover { background: #eff6ff; color: var(--primary); transform: translateX(4px); box-shadow: none; }
+        .menu-item.active { background: var(--primary); color: white; }
+        .menu-item.logout-btn { color: var(--danger); margin-top: 15px; border-top: 1px solid #f1f5f9; padding-top: 15px; border-radius: 0 0 14px 14px; }
+        .menu-item.logout-btn:hover { background: #fef2f2; color: var(--danger); }
 
-        .menu-item:hover {
-            background: #eff6ff;
-            color: var(--primary);
-            transform: translateX(4px);
-            box-shadow: none;
-        }
+        .mobile-menu-btn { display: none; width: auto; padding: 8px 14px; font-size: 14px; margin: 0; background: var(--primary); border-radius: 10px; }
+        .content-area { flex: 1; min-width: 0; }
 
-        .menu-item.active {
-            background: var(--primary);
-            color: white;
-        }
-
-        .menu-item.active:hover {
-            transform: none;
-            color: white;
-        }
-
-        .menu-item.logout-btn {
-            color: var(--danger);
-            margin-top: 15px;
-            border-top: 1px solid #f1f5f9;
-            padding-top: 15px;
-            border-radius: 0 0 14px 14px;
-        }
-
-        .menu-item.logout-btn:hover {
-            background: #fef2f2;
-            color: var(--danger);
-        }
-
-        .mobile-menu-btn {
-            display: none;
-            width: auto;
-            padding: 8px 14px;
-            font-size: 14px;
-            margin: 0;
-            background: var(--primary);
-            border-radius: 10px;
-        }
-
-        .content-area {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .highlight-section {
-            animation: highlightFlash 1.2s ease;
-        }
-
+        .highlight-section { animation: highlightFlash 1.2s ease; }
         @keyframes highlightFlash {
             0% { box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.4); }
             100% { box-shadow: 0 10px 30px rgba(0,0,0,0.03); }
@@ -170,53 +93,70 @@
             .app-wrapper { flex-direction: column; }
             .mobile-menu-btn { display: inline-block; }
             .sidebar-menu {
-                position: fixed;
-                top: 0;
-                left: 0;
-                height: 100vh;
-                z-index: 1000;
-                border-radius: 0 24px 24px 0;
-                transform: translateX(-105%);
+                position: fixed; top: 0; left: 0; height: 100vh; z-index: 1000;
+                border-radius: 0 24px 24px 0; transform: translateX(-105%);
                 box-shadow: 10px 0 30px rgba(0,0,0,0.15);
             }
             .sidebar-menu.open { transform: translateX(0); }
         }
 
         .main-layout { display: grid; grid-template-columns: 1fr; gap: 20px; }
-        @media (min-width: 992px) {
-            .main-layout { grid-template-columns: 320px 1fr; }
-        }
+        @media (min-width: 992px) { .main-layout { grid-template-columns: 320px 1fr; } }
 
         .side-panel { text-align: left; background: white; padding: 25px; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); height: fit-content; }
         .stat-card { padding: 15px; border-radius: 16px; margin-bottom: 12px; color: white; }
-        .stat-room-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+        .stat-room-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid #f1f5f9; font-size: 14px; gap: 8px; }
+
+        .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+        .filter-chip {
+            width: auto; margin: 0; padding: 8px 14px; border-radius: 12px; font-size: 13px;
+            background: #f1f5f9; color: #475569; box-shadow: none;
+        }
+        .filter-chip.active { background: var(--primary); color: white; }
 
         .table-container { overflow-x: auto; border-radius: 24px; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.03); margin-top: 15px; }
-        table { width: 100%; border-collapse: collapse; min-width: 700px; }
-        th { background: #f8fafc; padding: 20px; text-align: left; color: #64748b; font-weight: 500; border-bottom: 2px solid #f1f5f9; }
-        td { padding: 20px; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
-        
-        .st-badge { padding: 8px 16px; border-radius: 12px; font-size: 13px; font-weight: 500; cursor: pointer; border: none; color: white; transition: 0.3s; display: inline-flex; align-items: center; gap: 5px; }
-        
-        .loader-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.95); display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 9999; }
-        .spinner { width: 50px; height: 50px; border: 4px solid #f3f3f3; border-top: 4px solid var(--primary); border-radius: 50%; animation: spin 1s infinite cubic-bezier(0.68, -0.55, 0.265, 1.55); }
+        table { width: 100%; border-collapse: collapse; min-width: 760px; }
+        th { background: #f8fafc; padding: 18px 16px; text-align: left; color: #64748b; font-weight: 500; border-bottom: 2px solid #f1f5f9; white-space: nowrap; }
+        td { padding: 16px; border-bottom: 1px solid #f1f5f9; font-size: 14px; vertical-align: middle; }
+
+        .st-badge {
+            padding: 8px 14px; border-radius: 12px; font-size: 13px; font-weight: 500;
+            cursor: pointer; border: none; color: white; transition: 0.2s;
+            display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+        }
+        .st-badge.readonly { cursor: default; }
+        .st-badge.pending { background: var(--danger); }
+        .st-badge.waiting { background: var(--warning); color: #1e293b; }
+        .st-badge.done { background: var(--success); }
+
+        .toast {
+            position: fixed; bottom: 24px; right: 24px; z-index: 10000;
+            background: #0f172a; color: white; padding: 14px 20px; border-radius: 14px;
+            font-size: 14px; box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+            opacity: 0; transform: translateY(12px); transition: 0.25s ease; pointer-events: none;
+        }
+        .toast.show { opacity: 1; transform: translateY(0); }
+
+        .loader-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.92); display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 9999; }
+        .spinner { width: 50px; height: 50px; border: 4px solid #f3f3f3; border-top: 4px solid var(--primary); border-radius: 50%; animation: spin 1s infinite linear; }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
     </style>
 </head>
 <body>
 
 <div id="loader" class="loader-overlay"><div class="spinner"></div><p style="font-weight:500; margin-top:15px;">ระบบกำลังประมวลผล...</p></div>
+<div id="toast" class="toast"></div>
 
 <div class="container">
     <div id="ui-home" class="card">
-        <img src="https://i.ibb.co/RkPX8y8Q/removebg-preview.png" class="logo">
+        <img src="https://i.ibb.co/RkPX8y8Q/removebg-preview.png" class="logo" alt="Logo">
         <h2>Student Tracking 2026</h2>
-        <p style="color:#64748b; margin-bottom:30px;">ระบบติดตามงานค้างส่งของนักเรียน </p>
+        <p style="color:#64748b; margin-bottom:30px;">ระบบติดตามงานค้างส่งของนักเรียน</p>
         <button onclick="startLogin('teacher')">🛡️ เข้าสู่ระบบคุณครู / Admin</button>
         <button onclick="startLogin('student')" class="btn-student">🎓 เข้าสู่ระบบนักเรียน</button>
         <div style="margin-top:15px;">
             <span class="forgot-link" onclick="doResetPassword()">ลืมรหัสผ่าน?</span>
-            <p style="font-size:14px; color:#64748b;">ยังไม่มีบัญชีครู? <a href="#" onclick="doRegister(); return false;" style="color:var(--primary); text-decoration:none; font-weight:500;">ลงทะเบียนที่นี่</a></p>
+            <p style="font-size:14px; color:#64748b;">ยังไม่มีบัญชีครู? <a href="#" onclick="doRegister(); return false;" style="color:var(--primary); text-decoration:none; font-weight:500;">ลงทะเบียนที่นี่เฉพาะครูเท่านั้น</a></p>
         </div>
     </div>
 
@@ -232,7 +172,8 @@
                 <button class="menu-item" id="nav-admin" style="display:none;" onclick="scrollToSection('box-admin-manage', this)">👨‍🏫 จัดการรายชื่อครู</button>
                 <button class="menu-item" id="nav-teacher" style="display:none;" onclick="scrollToSection('box-teacher', this)">➕ บันทึกงานค้างใหม่</button>
                 <button class="menu-item" onclick="scrollToSection('box-search', this)">🔍 ค้นหา / ตารางงาน</button>
-                
+                <button class="menu-item" onclick="refreshData(true)">🔄 รีเฟรชข้อมูล</button>
+
                 <button class="menu-item logout-btn" onclick="doLogout()">🚪 ออกจากระบบ</button>
             </aside>
 
@@ -253,14 +194,14 @@
                 <div class="main-layout">
                     <div class="side-panel" id="panel-dashboard">
                         <h4 style="margin:0 0 15px 0; color:var(--primary);">📊 ภาพรวมระบบค้างงาน</h4>
-                        
+
                         <div class="stat-card" style="background: var(--danger);">
                             <small>❌ ค้างงานทั้งหมด</small>
                             <h2 id="stat-pending" style="margin:5px 0 0 0; color:white; text-align:left;">0 รายการ</h2>
                         </div>
-                        <div class="stat-card" style="background: var(--warning);">
+                        <div class="stat-card" style="background: var(--warning); color:#1e293b;">
                             <small>🟡 รออนุมัติ/รอตรวจ</small>
-                            <h2 id="stat-waiting" style="margin:5px 0 0 0; color:white; text-align:left;">0 รายการ</h2>
+                            <h2 id="stat-waiting" style="margin:5px 0 0 0; color:#1e293b; text-align:left;">0 รายการ</h2>
                         </div>
                         <div class="stat-card" style="background: var(--success);">
                             <small>✅ เสร็จสิ้นแล้ว</small>
@@ -303,6 +244,12 @@
                         <div id="box-search" style="background: white; padding: 20px; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); text-align: left;">
                             <h4 style="margin:0 0 10px 0; color:var(--primary);">🔍 ค้นหาและคัดกรองข้อมูล</h4>
                             <input type="text" id="txt-search" placeholder="พิมพ์ชื่อนักเรียน, ระดับชั้น, วิชา หรือสถานะ เพื่อค้นหา..." oninput="render()">
+                            <div class="filter-row">
+                                <button type="button" class="filter-chip active" data-filter="all" onclick="setStatusFilter('all', this)">ทั้งหมด</button>
+                                <button type="button" class="filter-chip" data-filter="pending" onclick="setStatusFilter('pending', this)">❌ ค้างงาน</button>
+                                <button type="button" class="filter-chip" data-filter="waiting" onclick="setStatusFilter('waiting', this)">🟡 รอตรวจ</button>
+                                <button type="button" class="filter-chip" data-filter="done" onclick="setStatusFilter('done', this)">✅ เสร็จแล้ว</button>
+                            </div>
                         </div>
 
                         <div class="table-container">
@@ -317,8 +264,31 @@
 
 <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbwp6EKHpjIjxwGHRzud3cWUYZ_T1x42epmPQjhSEc2NaiGIFz40zA0flqi_RgeMw6XI/exec";
-    let db = {};
+    let db = { tasks: [], teachers: [], students: [] };
     let user = null;
+    let statusFilter = 'all';
+    const busyIds = new Set();
+
+    const STATUS_META = {
+        pending: { key: 'pending', label: '❌ ค้างงาน', canonical: '⏳ ค้างงาน', css: 'pending' },
+        waiting: { key: 'waiting', label: '🟡 รอตรวจ', canonical: '🟡 รอตรวจ', css: 'waiting' },
+        done:    { key: 'done',    label: '✅ เสร็จแล้ว', canonical: '✅ เสร็จแล้ว', css: 'done' }
+    };
+
+    function normalizeStatus(raw) {
+        const s = String(raw || '').trim().toLowerCase();
+        if (s.includes('เสร็จ') || s.includes('done') || s.includes('approved') || s.includes('✅')) return 'done';
+        if (s.includes('รอตรวจ') || s.includes('รออนุมัติ') || s.includes('waiting') || s.includes('pending_review') || s.includes('🟡')) return 'waiting';
+        return 'pending';
+    }
+
+    function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 3200);
+    }
 
     function toggleSidebar() {
         document.getElementById('sidebar').classList.toggle('open');
@@ -334,8 +304,37 @@
         }
         document.querySelectorAll('.menu-item').forEach(item => item.classList.remove('active'));
         if (btn) btn.classList.add('active');
-        if (window.innerWidth <= 991) {
-            document.getElementById('sidebar').classList.remove('open');
+        if (window.innerWidth <= 991) document.getElementById('sidebar').classList.remove('open');
+    }
+
+    function setStatusFilter(filter, btn) {
+        statusFilter = filter;
+        document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        render();
+    }
+
+    async function fetchData() {
+        const res = await fetch(API_URL + "?get=data&t=" + Date.now());
+        const data = await res.json();
+        db = {
+            tasks: Array.isArray(data.tasks) ? data.tasks : [],
+            teachers: Array.isArray(data.teachers) ? data.teachers : [],
+            students: Array.isArray(data.students) ? data.students : []
+        };
+        return db;
+    }
+
+    async function refreshData(withLoader = false) {
+        if (withLoader) showLoader(true);
+        try {
+            await fetchData();
+            render();
+            if (withLoader) showToast("อัปเดตข้อมูลล่าสุดแล้ว");
+        } catch (e) {
+            alert("โหลดข้อมูลไม่สำเร็จ: " + e.message);
+        } finally {
+            if (withLoader) showLoader(false);
         }
     }
 
@@ -345,124 +344,106 @@
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify(payload)
         });
-        return await res.json();
+        const data = await res.json();
+        if (data && (data.ok === false || data.error || data.status === 'error')) {
+            throw new Error(data.msg || data.error || "คำสั่งไม่สำเร็จ");
+        }
+        return data;
     }
 
     window.onload = async () => {
         const savedUser = sessionStorage.getItem('loggedUser');
         if (savedUser) {
             user = JSON.parse(savedUser);
-            showLoader(true);
-            try {
-                const res = await fetch(API_URL + "?get=data&t=" + Date.now());
-                db = await res.json();
-                render();
-            } catch(e) {
-                console.error(e);
-                alert("โหลดข้อมูลไม่สำเร็จ: " + e.message);
-            }
-            showLoader(false);
+            await refreshData(true);
         }
     };
 
     async function startLogin(role) {
         showLoader(true);
         try {
-            const res = await fetch(API_URL + "?get=data&t=" + Date.now());
-            db = await res.json();
+            await fetchData();
             showLoader(false);
-            
+
             const u = prompt(role === 'teacher' ? "กรอก Username (สำหรับคุณครู):" : "กรอก รหัสนักเรียน:");
             const p = prompt("กรอกรหัสผ่าน:");
-            if(!u || !p) return;
+            if (!u || !p) return;
 
             let loggedInUser = null;
-            
-            if(role === 'teacher') {
-                loggedInUser = (db.teachers || []).find(x => String(x.u || '').toLowerCase().trim() === u.toLowerCase().trim() && String(x.p) === String(p));
-                if(!loggedInUser) return alert("❌ บัญชีครูไม่ถูกต้อง หรือรหัสผ่านผิดพลาด");
-                if(loggedInUser.status === 'pending') return alert("⏳ บัญชีนี้กำลังรอแอดมินอนุมัติสิทธิ์");
+            if (role === 'teacher') {
+                loggedInUser = db.teachers.find(x =>
+                    String(x.u || '').toLowerCase().trim() === u.toLowerCase().trim() &&
+                    String(x.p) === String(p)
+                );
+                if (!loggedInUser) return alert("❌ บัญชีครูไม่ถูกต้อง หรือรหัสผ่านผิดพลาด");
+                if (loggedInUser.status === 'pending') return alert("⏳ บัญชีนี้กำลังรอแอดมินอนุมัติสิทธิ์");
             } else {
-                if(!db.students || db.students.length === 0) return alert("❌ ไม่พบฐานข้อมูลนักเรียนในระบบ กรุณาตรวจสอบแท็บ students");
-                
-                const s = db.students.find(x => String(x.stdId || '').trim() === u.trim() && String(x.pass) === String(p));
-                if(!s) return alert("❌ รหัสนักเรียนหรือรหัสผ่านไม่ถูกต้อง");
-                
+                if (!db.students.length) return alert("❌ ไม่พบฐานข้อมูลนักเรียนในระบบ กรุณาตรวจสอบแท็บ students");
+                const s = db.students.find(x =>
+                    String(x.stdId || '').trim() === u.trim() &&
+                    String(x.pass) === String(p)
+                );
+                if (!s) return alert("❌ รหัสนักเรียนหรือรหัสผ่านไม่ถูกต้อง");
                 loggedInUser = { name: s.name, stdId: s.stdId, status: 'student' };
             }
 
             user = loggedInUser;
             sessionStorage.setItem('loggedUser', JSON.stringify(user));
             render();
-        } catch(e) {
+        } catch (e) {
             showLoader(false);
             alert("เชื่อมต่อผิดพลาด: " + e.message);
         }
     }
 
-    function doLogout() { sessionStorage.removeItem('loggedUser'); location.reload(); }
+    function doLogout() {
+        sessionStorage.removeItem('loggedUser');
+        location.reload();
+    }
 
     function calculateDashboard(tasksList) {
         let pending = 0, waiting = 0, done = 0;
-        let roomStudents = {};
+        const roomStudents = {};
 
         tasksList.forEach(x => {
-            if (x.st === '✅ เสร็จแล้ว') {
-                done++;
-            } else if (x.st === '⏳ ค้างงาน') {
-                pending++;
-            } else if (x.st === '🟡 รอตรวจ') {
-                waiting++;
-            }
+            const key = normalizeStatus(x.st);
+            if (key === 'done') done++;
+            else if (key === 'waiting') waiting++;
+            else pending++;
 
-            const roomKey = `${x.c || '-'}/${x.room || '-'}`;
+            const roomKey = `${x.c \vert{}\vert{} '-'}/${x.room || '-'}`;
             const studentKey = String(x.stdId || x.n || '').trim();
             if (!studentKey) return;
 
             if (!roomStudents[roomKey]) roomStudents[roomKey] = {};
             if (!roomStudents[roomKey][studentKey]) {
-                roomStudents[roomKey][studentKey] = { hasPending: false, hasWaiting: false, hasDone: false };
+                roomStudents[roomKey][studentKey] = { pending: false, waiting: false, done: false };
             }
-
-            if (x.st === '⏳ ค้างงาน') {
-                roomStudents[roomKey][studentKey].hasPending = true;
-            } else if (x.st === '🟡 รอตรวจ') {
-                roomStudents[roomKey][studentKey].hasWaiting = true;
-            } else if (x.st === '✅ เสร็จแล้ว') {
-                roomStudents[roomKey][studentKey].hasDone = true;
-            }
+            roomStudents[roomKey][studentKey][key] = true;
         });
 
         document.getElementById('stat-pending').innerText = pending + " รายการ";
         document.getElementById('stat-waiting').innerText = waiting + " รายการ";
         document.getElementById('stat-done').innerText = done + " รายการ";
 
-        let roomsHTML = '';
-        Object.keys(roomStudents).sort().forEach(rm => {
-            let rmPendingStudents = 0;
-            let rmWaitingStudents = 0;
-            let rmDoneStudents = 0;
-
+        const roomsHTML = Object.keys(roomStudents).sort().map(rm => {
+            let rmPending = 0, rmWaiting = 0, rmDone = 0;
             Object.values(roomStudents[rm]).forEach(stObj => {
-                if (stObj.hasPending) {
-                    rmPendingStudents++;
-                } else if (stObj.hasWaiting) {
-                    rmWaitingStudents++;
-                } else if (stObj.hasDone) {
-                    rmDoneStudents++;
-                }
+                if (stObj.pending) rmPending++;
+                else if (stObj.waiting) rmWaiting++;
+                else if (stObj.done) rmDone++;
             });
-
-            roomsHTML += `
+            return `
                 <div class="stat-room-item">
                     <b>ห้อง ${rm}</b>
-                    <span>
-                        <span style="color:var(--danger)">❌${rmPendingStudents}</span> | 
-                        <span style="color:var(--warning)">🟡${rmWaitingStudents}</span> | 
-                        <span style="color:var(--success)">✅${rmDoneStudents}</span>
+                    <span style="white-space:nowrap;">
+                        <span style="color:var(--danger)">❌${rmPending}</span> |
+                        <span style="color:var(--warning)">🟡${rmWaiting}</span> |
+                        <span style="color:var(--success)">✅${rmDone}</span>
                     </span>
                 </div>`;
-        });
+        }).join('');
+
         document.getElementById('stat-rooms-list').innerHTML = roomsHTML || "<small style='color:#94a3b8'>ไม่มีข้อมูลชั้นเรียน</small>";
     }
 
@@ -470,10 +451,10 @@
         if (!user) return;
         document.getElementById('ui-home').style.display = 'none';
         document.getElementById('ui-dash').style.display = 'block';
-        
+
         const displayName = user.name || user.u || "ไม่ระบุชื่อ";
         document.getElementById('txt-user').innerText = "ผู้ใช้: " + displayName;
-        
+
         let roleText = "สิทธิ์การใช้งาน: นักเรียน";
         if (user.status === 'admin') roleText = "สิทธิ์การใช้งาน: แอดมินระบบ (Admin)";
         else if (user.status === 'approved') {
@@ -481,216 +462,12 @@
         }
         document.getElementById('txt-role').innerText = roleText;
 
-        calculateDashboard(db.tasks || []);
+        calculateDashboard(db.tasks);
 
-        if(user.status === 'admin') {
+        const isTeacherOrAdmin = user.status === 'admin' || user.status === 'approved';
+        if (user.status === 'admin') {
             document.getElementById('box-admin-manage').style.display = 'block';
             document.getElementById('nav-admin').style.display = 'flex';
-            const wait = (db.teachers || []).filter(x => x.status === 'pending');
+            const wait = db.teachers.filter(x => x.status === 'pending');
             document.getElementById('list-wait').innerHTML = wait.map(x => `
-                <div style="display:flex; justify-content:space-between; align-items:center; background:#fff1f2; padding:12px 18px; border-radius:15px; margin-top:8px; border:1px solid #fecaca;">
-                    <span style="font-size:14px; font-weight:500;">รออนุมัติ: ${x.name} ${x.homeroom ? '(ประจำชั้น '+x.homeroom+')':''}</span> 
-                    <button onclick="ok('${x.u}')" style="width:auto; margin:0; padding:6px 15px; font-size:12px; background:var(--success)">อนุมัติ</button>
-                </div>`).join('') || "<small style='color:#94a3b8'>ไม่มีผู้รออนุมัติ</small>";
-        }
-        
-        if(user.status === 'admin' || user.status === 'approved') {
-            document.getElementById('box-teacher').style.display = 'block';
-            document.getElementById('nav-teacher').style.display = 'flex';
-            document.getElementById('panel-dashboard').style.display = 'block';
-        } else {
-            document.getElementById('panel-dashboard').style.display = 'none';
-            document.querySelector('.main-layout').style.gridTemplateColumns = '1fr';
-        }
-
-        let filteredList = [];
-        if (user.status === 'student') {
-            filteredList = (db.tasks || []).filter(x => x.n === user.name);
-        } else if (user.status === 'approved' && user.homeroom) {
-            filteredList = (db.tasks || []).filter(x => x.room === user.homeroom || x.teacher === (user.name || user.u));
-        } else {
-            filteredList = db.tasks || [];
-        }
-
-        const searchKeyword = document.getElementById('txt-search').value.toLowerCase().trim();
-        if (searchKeyword) {
-            filteredList = filteredList.filter(x => 
-                (x.n && String(x.n).toLowerCase().includes(searchKeyword)) || 
-                (x.s_name && String(x.s_name).toLowerCase().includes(searchKeyword)) ||
-                (x.c && String(x.c).toLowerCase().includes(searchKeyword)) ||
-                (x.room && String(x.room).toLowerCase().includes(searchKeyword)) ||
-                (x.st && String(x.st).toLowerCase().includes(searchKeyword))
-            );
-        }
-
-        let h = `<thead><tr>
-            <th>ระดับ/ห้อง</th>
-            <th>ชื่อนักเรียน</th>
-            <th>วิชา</th>
-            <th>งานค้าง</th>
-            <th>สถานะ</th>
-            <th>ครูผู้สอน</th>
-            <th>การจัดการ</th>
-        </tr></thead><tbody>`;
-
-        filteredList.forEach(x => {
-            let badgeColor = 'var(--warning)';
-            if (x.st === '✅ เสร็จแล้ว') badgeColor = 'var(--success)';
-            if (x.st === '⏳ ค้างงาน') badgeColor = 'var(--danger)';
-            if (x.st === '🟡 รอตรวจ') badgeColor = 'var(--warning)';
-
-            h += `<tr>
-                <td>${x.c || ''}${x.room ? '/' + x.room : ''}</td>
-                <td><b>${x.n || '-'}</b></td>
-                <td>${x.s_name || '-'}</td>
-                <td>${x.t || '-'}</td>
-                <td>
-                    <button class="st-badge" style="background:${badgeColor}" onclick="updateStatus('${x.id}', '${x.st}')">
-                        ${x.st === '⏳ ค้างงาน' ? '❌ ค้างงาน' : x.st}
-                    </button>
-                </td>
-                <td style="color:#64748b; font-size:12px;">${x.teacher || '-'}</td>
-                <td>
-                    ${user.status === 'student' && x.st === '⏳ ค้างงาน' ? 
-                        `<button class="btn-info" style="padding: 6px 12px; font-size:12px; border-radius:10px; margin:0; width:auto;" onclick="notifyTeacher('${x.id}')">📤 แจ้งส่งงาน</button>` 
-                        : ''
-                    }
-                    ${user.status !== 'student' ? 
-                        `<button style="width:40px; height:40px; padding:0; background:#fee2e2; color:var(--danger); border-radius:10px; margin:0;" onclick="deleteTask('${x.id}')">🗑️</button>` 
-                        : '-'
-                    }
-                </td>
-            </tr>`;
-        });
-        document.getElementById('table-main').innerHTML = h + '</tbody>';
-    }
-
-    async function saveNewTeacher() {
-        const name = document.getElementById('add-t-name').value;
-        const u = document.getElementById('add-t-user').value;
-        const p = document.getElementById('add-t-pass').value;
-        const homeroom = document.getElementById('add-t-homeroom').value;
-        if(!name || !u || !p) return alert("กรุณากรอกข้อมูลครูให้ครบถ้วน");
-        showLoader(true);
-        try {
-            const result = await postAction({action:'addTeacher', name, u, p, homeroom});
-            alert(result.msg || "บันทึกเรียบร้อย");
-            location.reload();
-        } catch(e) {
-            showLoader(false);
-            alert("บันทึกผิดพลาด: " + e.message);
-        }
-    }
-
-    async function sendTask() {
-        const d = { 
-            action: 'addTask', 
-            level: document.getElementById('in-level').value, 
-            room: document.getElementById('in-room').value, 
-            student: document.getElementById('in-name').value, 
-            subject: document.getElementById('in-subject').value, 
-            detail: document.getElementById('in-detail').value, 
-            pass: document.getElementById('in-pass').value, 
-            teacher: user.name || user.u
-        };
-        if(!d.student || !d.subject || !d.pass) return alert("กรุณากรอกข้อมูลให้ครบ");
-        showLoader(true);
-        try {
-            await postAction(d);
-            location.reload();
-        } catch(e) {
-            showLoader(false);
-            alert("บันทึกงานผิดพลาด: " + e.message);
-        }
-    }
-
-    async function updateStatus(id, current) {
-        if(!user || user.status === 'student') return;
-        let nextStatus = '⏳ ค้างงาน';
-        if (current === '⏳ ค้างงาน') nextStatus = '🟡 รอตรวจ';
-        else if (current === '🟡 รอตรวจ') nextStatus = '✅ เสร็จแล้ว';
-        else if (current === '✅ เสร็จแล้ว') nextStatus = '⏳ ค้างงาน';
-
-        if(!confirm(`ต้องการเปลี่ยนสถานะงานเป็น [${nextStatus}] ใช่หรือไม่?`)) return;
-        showLoader(true);
-        try {
-            await postAction({action:'updateStatus', id, newStatus: nextStatus});
-            location.reload();
-        } catch(e) {
-            showLoader(false);
-            alert("อัปเดตสถานะผิดพลาด: " + e.message);
-        }
-    }
-
-    async function notifyTeacher(id) {
-        if(!confirm("ยืนยันการแจ้งส่งงานไปยังครูผู้สอน? (สถานะจะเปลี่ยนเป็น 'รอตรวจ')")) return;
-        showLoader(true);
-        try {
-            await postAction({action:'updateStatus', id, newStatus: '🟡 รอตรวจ'});
-            alert("📥 ส่งการแจ้งเตือนสำเร็จแล้ว! รอคุณครูตรวจสอบและอนุมัติ");
-            location.reload();
-        } catch(e) {
-            showLoader(false);
-            alert("แจ้งส่งงานผิดพลาด: " + e.message);
-        }
-    }
-
-    async function deleteTask(id) {
-        if(!confirm("ยืนยันการลบข้อมูลถาวร?")) return;
-        showLoader(true);
-        try {
-            await postAction({action:'deleteTask', id});
-            location.reload();
-        } catch(e) {
-            showLoader(false);
-            alert("ลบข้อมูลผิดพลาด: " + e.message);
-        }
-    }
-
-    function showLoader(v) { document.getElementById('loader').style.display = v ? 'flex' : 'none'; }
-    
-    async function ok(u) {
-        showLoader(true);
-        try {
-            await postAction({action:'approveTeacher', targetU: u});
-            location.reload();
-        } catch(e) {
-            showLoader(false);
-            alert("อนุมัติผิดพลาด: " + e.message);
-        }
-    }
-
-    async function doRegister() {
-        const n = prompt("ชื่อจริง-นามสกุล ครู:");
-        const hr = prompt("ระบุห้องที่เป็นครูประจำชั้น (เช่น 1/1 หรือเว้นว่างไว้ถ้าไม่มี):");
-        const u = prompt("Username (ภาษาอังกฤษ):");
-        const p = prompt("Password:");
-        if(n && u && p) {
-            showLoader(true);
-            try {
-                await postAction({action:'registerTeacher', name:n, u:u.toLowerCase(), p:p, homeroom: hr});
-                alert("ส่งข้อมูลลงทะเบียนแล้ว รอแอดมินอนุมัติสิทธิ์การใช้งาน");
-            } catch(e) {
-                alert("ลงทะเบียนผิดพลาด: " + e.message);
-            }
-            showLoader(false);
-        }
-    }
-    
-    async function doResetPassword() {
-        const u = prompt("Username ที่ต้องการเปลี่ยนรหัส:");
-        const newPass = prompt("ระบุรหัสผ่านใหม่:");
-        if(u && newPass) {
-            showLoader(true);
-            try {
-                const result = await postAction({action:'resetPassword', u, newPass});
-                alert(result.msg || "ดำเนินการเรียบร้อย");
-            } catch(e) {
-                alert("เปลี่ยนรหัสผ่านผิดพลาด: " + e.message);
-            }
-            showLoader(false);
-        }
-    }
-</script>
-</body>
-</html>
+                <div style="display:flex; justify-content:space-between; align-items:center; background:#fff1f2; padding:12px 18px; border-radius:15px; margin-
